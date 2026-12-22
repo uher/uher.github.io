@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Photo Booth · 나만의 포토부스</title>
-<meta name="description" content="카메라로 네 컷을 찍고, 테마·문구·스티커를 자유롭게 꾸며 인스타 스토리·피드·네컷 스트립·카톡 정사각 사이즈로 저장하는 나만의 포토부스. 사진은 100% 브라우저 안에서만 처리됩니다.">
+<meta name="description" content="카메라로 네 컷을 찍고, 2026 XMAS 한정 테마 3종을 포함한 테마 8종·문구·스티커를 자유롭게 꾸며 인스타 스토리(9:16)·피드(4:5)·네컷 스트립·카톡 정사각 사이즈로 저장하는 나만의 포토부스. 사진은 100% 브라우저 안에서만 처리됩니다.">
 <meta name="author" content="My Photo Booth">
 <meta name="theme-color" content="#8e1b22">
 <meta name="color-scheme" content="light">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="My Photo Booth">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="been a year · 나만의 포토부스">
-<meta property="og:description" content="네 컷 찍고, 내 마음대로 꾸미고, 인스타·카톡 사이즈로 바로 저장. 테마 5종·필터 5종·커스텀 스티커·내 부스 링크 공유까지.">
+<meta property="og:description" content="네 컷 찍고, 내 마음대로 꾸미고, 인스타 스토리 9:16·카톡 사이즈로 바로 저장. 2026 XMAS 한정 테마 3종·원클릭 문구 프리셋·테마 8종·필터 5종·스티커·내 부스 링크 공유까지.">
 <meta property="og:url" content="https://uher.github.io/my-photobooth/">
 <meta property="og:image" content="https://uher.github.io/my-photobooth/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="빨간 니트 패턴과 크림 폴라로이드 네 컷이 어우러진 연말 감성 포토부스 'been a year'">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="been a year · 나만의 포토부스">
-<meta name="twitter:description" content="네 컷 찍고, 내 마음대로 꾸미고, 인스타·카톡 사이즈로 바로 저장.">
+<meta name="twitter:description" content="네 컷 찍고, XMAS 한정 테마 3종·원클릭 프리셋으로 꾸미고, 인스타 스토리 9:16·카톡 사이즈로 바로 저장.">
 <meta name="twitter:image" content="https://uher.github.io/my-photobooth/og-image.png">
 
 <!-- [선택] 유입경로(인스타·카톡·검색)와 기기별 방문 분석이 필요해지면 아래 GoatCounter 한 줄의 주석을 풀고
@@ -619,46 +619,80 @@ h1, h2, h3, p { margin-top: 0; }
   white-space: nowrap;
 }
 .format-tabs {
-  display: flex; gap: 7px;
-  margin-top: 12px;
-  padding-bottom: 3px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 13px;
 }
-.format-tabs::-webkit-scrollbar { display: none; }
 .format-tab {
-  flex: 1 0 auto;
-  min-width: 130px;
-  display: flex; align-items: center; gap: 8px;
-  border: 1px solid #e2d5c4;
+  position: relative;
+  display: flex; align-items: center; gap: 9px;
+  border: 1.5px solid #e2d5c4;
   background: #fffdf8;
-  border-radius: 12px;
-  padding: 7px 10px;
+  border-radius: 14px;
+  padding: 9px 10px 8px;
   text-align: left;
   color: #6d5b50;
   transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
-.format-tab:hover { border-color: #cab69e; }
+.format-tab:hover { border-color: #c9b193; transform: translateY(-1px); }
 .format-tab.is-active {
-  background: #2b1f1a;
-  border-color: #2b1f1a;
+  background: linear-gradient(150deg, #34251e, #1f1512);
+  border-color: #1f1512;
   color: #fff7ea;
-  box-shadow: 0 8px 18px rgba(43, 31, 26, 0.2);
+  box-shadow: 0 10px 22px rgba(43, 31, 26, 0.24);
 }
+.format-ratio {
+  position: relative; flex: none;
+  height: 38px; width: auto;
+  border-radius: 4px;
+  border: 1.5px solid currentColor;
+  background: rgba(169, 31, 43, 0.07);
+  opacity: 0.9;
+}
+.format-tab.is-active .format-ratio { background: rgba(255, 245, 230, 0.08); }
+.format-tab[data-format="story"] .format-ratio { aspect-ratio: 9 / 16; }
+.format-tab[data-format="feed"] .format-ratio { aspect-ratio: 4 / 5; }
+.format-tab[data-format="strip"] .format-ratio { aspect-ratio: 1 / 2.6; }
+.format-tab[data-format="square"] .format-ratio { aspect-ratio: 1 / 1; }
+.format-ratio i {
+  position: absolute; inset: 3px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 45% 45% no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 0 / 45% 45% no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 45% 45% no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 100% / 45% 45% no-repeat;
+  opacity: 0.4;
+  border-radius: 1px;
+}
+.format-tab[data-format="strip"] .format-ratio i { inset: 2px 3px; }
+.format-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.format-name-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.format-tab strong { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+.format-tab small { font-size: 8.5px; opacity: 0.66; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.01em; }
 .fmt-badge {
   flex: none;
   border-radius: 6px;
-  padding: 4px 5px;
+  padding: 3px 5px;
   background: rgba(169, 31, 43, 0.09);
   color: var(--red);
-  font-size: 9px; font-weight: 800; letter-spacing: 0.03em; line-height: 1;
+  font-size: 8.5px; font-weight: 800; letter-spacing: 0.03em; line-height: 1;
   white-space: nowrap;
 }
 .format-tab.is-active .fmt-badge { background: rgba(255, 245, 230, 0.15); color: #ffd7c6; }
-.format-tab span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.format-tab strong { font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
-.format-tab small { font-size: 9px; opacity: 0.66; white-space: nowrap; letter-spacing: 0.02em; }
+.fmt-rec {
+  position: absolute; top: -8px; right: 9px;
+  border-radius: 999px; padding: 3px 6px;
+  background: linear-gradient(135deg, #b32630, #8a1620);
+  color: #fff1d6; font-size: 7.5px; font-weight: 800; letter-spacing: 0.05em; line-height: 1;
+  box-shadow: 0 3px 8px rgba(130, 20, 30, 0.28);
+}
+.format-tab.is-active .fmt-rec { background: linear-gradient(135deg, #e6c477, #b48a3c); color: #3b250c; }
+.format-hint {
+  display: flex; align-items: flex-start; gap: 5px;
+  margin: 10px 2px 0; font-size: 10.5px; line-height: 1.45; color: #7e6c5f;
+}
+.format-hint::before { content: "↳"; color: var(--red); font-weight: 800; flex: none; }
 
 .preview-stage {
   position: relative;
@@ -769,7 +803,7 @@ h1, h2, h3, p { margin-top: 0; }
 .inline-link { border: 0; background: none; padding: 0 2px; color: var(--red); font-size: 10.5px; font-weight: 800; }
 .inline-link:hover { color: var(--red-deep); }
 
-.theme-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 13px; }
+.theme-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 13px; }
 .theme-btn {
   position: relative;
   display: flex; flex-direction: column; align-items: center; gap: 5px;
@@ -783,6 +817,16 @@ h1, h2, h3, p { margin-top: 0; }
   transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 .theme-btn:hover { transform: translateY(-2px); border-color: #cbb8a2; }
+.theme-btn[data-xmas="1"] { border-color: #d9b77a; background: #fffbf2; }
+.theme-btn[data-xmas="1"]::before {
+  content: "XMAS";
+  position: absolute; top: 4px; left: 4px; z-index: 2;
+  padding: 3px 5px; border-radius: 999px;
+  background: linear-gradient(135deg, #b0232d, #7d1420);
+  color: #ffeccd; font-size: 7px; font-weight: 800; letter-spacing: 0.08em; line-height: 1;
+  box-shadow: 0 2px 5px rgba(60, 10, 14, 0.3);
+  pointer-events: none;
+}
 .theme-btn.is-active { border-color: var(--red); background: #fff; color: var(--ink); box-shadow: 0 0 0 2px rgba(169, 31, 43, 0.12); }
 .theme-btn.is-active::after {
   content: "✓";
@@ -819,6 +863,15 @@ h1, h2, h3, p { margin-top: 0; }
   transform: rotate(-4deg);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
 }
+.theme-swatch[data-swatch="xmas-red"] { background: radial-gradient(circle at 25% 20%, #bb363d, #6d1017 76%); }
+.theme-swatch[data-swatch="xmas-red"]::before { background-image: repeating-linear-gradient(45deg, rgba(255, 244, 228, 0.32) 0 1.5px, transparent 1.5px 6px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.18) 0 1.5px, transparent 1.5px 6px); opacity: 0.75; }
+.theme-swatch[data-swatch="xmas-red"]::after { background: #fbf2df; box-shadow: inset 0 0 0 1.5px #b08c44, 0 2px 5px rgba(0, 0, 0, 0.18); }
+.theme-swatch[data-swatch="xmas-gold"] { background: linear-gradient(140deg, #fdfaf3, #ebe1cb); }
+.theme-swatch[data-swatch="xmas-gold"]::before { background-image: radial-gradient(circle at 20% 32%, #c5a059 0 1.7px, transparent 2.1px), radial-gradient(circle at 70% 64%, #c5a059 0 1.4px, transparent 1.9px), radial-gradient(circle at 46% 84%, #c5a059 0 1.1px, transparent 1.6px); background-size: 22px 20px; opacity: 0.75; }
+.theme-swatch[data-swatch="xmas-gold"]::after { background: #fffdf7; box-shadow: inset 0 0 0 1.5px #b08c44, 0 2px 5px rgba(0, 0, 0, 0.16); }
+.theme-swatch[data-swatch="xmas-green"] { background: radial-gradient(circle at 50% 8%, #2a7254, #0a2a20 80%); }
+.theme-swatch[data-swatch="xmas-green"]::before { background-image: repeating-linear-gradient(180deg, rgba(255, 246, 228, 0.16) 0 1px, transparent 1px 10px), radial-gradient(circle at 30% 40%, rgba(246, 241, 228, 0.8) 0 1.1px, transparent 1.4px); background-size: auto, 14px 12px; opacity: 0.7; }
+.theme-swatch[data-swatch="xmas-green"]::after { background: linear-gradient(180deg, #f7f1e3 0 55%, #b3262e 55% 100%); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22); }
 .theme-swatch[data-swatch="holiday"] { background: radial-gradient(circle at 25% 20%, #b6323a, #7d111b 74%); }
 .theme-swatch[data-swatch="holiday"]::before { background-image: repeating-linear-gradient(45deg, rgba(255, 244, 228, 0.28) 0 1.5px, transparent 1.5px 6px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.16) 0 1.5px, transparent 1.5px 6px); opacity: 0.7; }
 .theme-swatch[data-swatch="holiday"]::after { background: #f8ecda; }
@@ -998,8 +1051,58 @@ h1, h2, h3, p { margin-top: 0; }
 }
 .export-format-name { font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; }
 .export-format-size { font-size: 10.5px; color: #7e6c5f; white-space: nowrap; }
+.export-hint { display: flex; align-items: flex-start; gap: 5px; margin: -3px 2px 10px; font-size: 10px; line-height: 1.45; color: #7e6c5f; }
+.export-hint::before { content: "↳"; color: var(--red); font-weight: 800; flex: none; }
 .export-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .export-secondary .btn { height: 43px; padding: 0 10px; font-size: 12px; border-radius: 13px; }
+.share-card {
+  display: flex; gap: 10px; align-items: stretch;
+  margin-top: 11px; padding: 8px;
+  border: 1px solid #eadfd0; border-radius: 13px;
+  background: #faf4ea;
+}
+.share-thumb {
+  flex: none; width: 92px; height: auto; aspect-ratio: 1200 / 630;
+  object-fit: cover; border-radius: 8px;
+  border: 1px solid #e2d3bf;
+  box-shadow: 0 3px 8px rgba(52, 32, 20, 0.16);
+  align-self: flex-start;
+}
+.share-card-copy { min-width: 0; }
+.share-card-copy strong { display: block; font-size: 11px; font-weight: 800; color: #4e3c32; margin-bottom: 3px; }
+.share-card-copy p { margin: 0; font-size: 10px; line-height: 1.5; color: #7e6c5f; }
+.share-card-copy b { color: #4e3c32; font-weight: 700; }
+
+/* ---------- XMAS 2026 한정 섹션 ---------- */
+.xmas-ribbon {
+  margin-left: auto; flex: none;
+  padding: 4px 8px; border-radius: 999px;
+  background: linear-gradient(135deg, #b32630, #7f1420);
+  color: #ffeccd; font-size: 8.5px; font-weight: 800; letter-spacing: 0.03em; line-height: 1;
+  white-space: nowrap;
+}
+.section-index.xmas-idx { background: linear-gradient(135deg, #b32630, #7f1420); color: #ffeccd; }
+.xmas-section .section-note { margin-top: -4px; }
+.xmas-section code {
+  display: inline-block; margin: 1px 1px;
+  background: rgba(169, 31, 43, 0.08); color: #8c1c25;
+  border-radius: 4px; padding: 1px 4px;
+  font-size: 9.5px; font-family: ui-monospace, Menlo, Consolas, monospace; white-space: nowrap;
+}
+.xmas-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.xmas-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid #e3d3bd; border-radius: 999px;
+  background: #fffdf8; padding: 6px 12px 6px 9px;
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+.xmas-chip:hover { transform: translateY(-1px); border-color: #c9ac7e; background: #fff; }
+.xmas-chip.is-active { border-color: var(--red); background: linear-gradient(135deg, #fff9ee, #fff1dc); box-shadow: 0 0 0 2px rgba(169, 31, 43, 0.12); }
+.xmas-chip-emoji { font-size: 15px; line-height: 1; }
+.xmas-chip-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.xmas-chip strong { font-size: 11.5px; font-weight: 800; color: #3a2a21; letter-spacing: -0.01em; white-space: nowrap; }
+.xmas-chip small { font-size: 9px; color: #8d7b6e; white-space: nowrap; }
 .privacy-note { margin: 10px 2px 0; font-size: 10px; line-height: 1.55; color: #8d7b6e; }
 
 /* ---------- Booth footer & visit badge ---------- */
@@ -1185,10 +1288,13 @@ h1, h2, h3, p { margin-top: 0; }
 
   .preview-card { padding-bottom: 13px; }
   .preview-dimensions { font-size: 9.5px; padding: 5px 8px; }
-  .format-tabs { margin-top: 10px; gap: 6px; }
-  .format-tab { min-width: 119px; padding: 7px 8px; border-radius: 11px; gap: 6px; }
-  .format-tab strong { font-size: 11px; }
-  .format-tab small { font-size: 8.5px; }
+  .format-tabs { margin-top: 11px; gap: 6px; }
+  .format-tab { padding: 8px 8px 7px; border-radius: 12px; gap: 7px; }
+  .format-ratio { height: 34px; }
+  .format-tab strong { font-size: 11.5px; }
+  .format-tab small { font-size: 8px; }
+  .fmt-badge { font-size: 8px; padding: 3px 4px; }
+  .format-hint { font-size: 10px; margin-top: 8px; }
   .preview-stage { margin-top: 10px; min-height: 250px; padding: 11px; border-radius: 17px; }
   #previewCanvas { max-height: 350px; border-radius: 6px; }
   .preview-footnote { margin-top: 8px; font-size: 9.5px; }
@@ -1203,6 +1309,11 @@ h1, h2, h3, p { margin-top: 0; }
   .theme-grid { gap: 6px; }
   .theme-btn { padding: 5px 3px 6px; font-size: 9px; border-radius: 12px; }
   .theme-swatch { height: 45px; border-radius: 8px; }
+  .xmas-ribbon { font-size: 8px; padding: 3px 6px; }
+  .xmas-chip { padding: 5px 10px 5px 8px; }
+  .xmas-chip strong { font-size: 11px; }
+  .xmas-chip small { font-size: 8.5px; }
+  .share-thumb { width: 78px; }
   .color-hint { display: none; }
   .filter-grid { gap: 5px; }
   .filter-btn { font-size: 8.5px; padding: 4px 2px 5px; border-radius: 10px; }
@@ -1332,20 +1443,26 @@ h1, h2, h3, p { margin-top: 0; }
           <span class="preview-dimensions" id="previewDimensions">1080 × 1920</span>
         </div>
 
-        <div class="format-tabs" id="formatTabs" role="tablist" aria-label="출력 사이즈 선택">
+        <div class="format-tabs" id="formatTabs" role="tablist" aria-label="출력 사이즈 선택 (인스타 스토리 9:16 · 피드 4:5 · 네컷 스트립 · 카톡 정사각 1:1)">
           <button type="button" class="format-tab is-active" data-format="story" role="tab" aria-selected="true">
-            <span class="fmt-badge">9:16</span><span><strong>인스타 스토리</strong><small>1080×1920</small></span>
+            <span class="format-ratio" aria-hidden="true"><i></i></span>
+            <span class="format-meta"><span class="format-name-row"><strong>인스타 스토리</strong><span class="fmt-badge">9:16</span></span><small>1080×1920 · 스토리·릴스</small></span>
+            <span class="fmt-rec">추천</span>
           </button>
           <button type="button" class="format-tab" data-format="feed" role="tab" aria-selected="false">
-            <span class="fmt-badge">4:5</span><span><strong>인스타 피드</strong><small>1080×1350</small></span>
+            <span class="format-ratio" aria-hidden="true"><i></i></span>
+            <span class="format-meta"><span class="format-name-row"><strong>인스타 피드</strong><span class="fmt-badge">4:5</span></span><small>1080×1350 · 피드용</small></span>
           </button>
           <button type="button" class="format-tab" data-format="strip" role="tab" aria-selected="false">
-            <span class="fmt-badge">STRIP</span><span><strong>네컷 스트립</strong><small>600×1800</small></span>
+            <span class="format-ratio" aria-hidden="true"><i></i></span>
+            <span class="format-meta"><span class="format-name-row"><strong>네컷 스트립</strong><span class="fmt-badge">STRIP</span></span><small>600×1800 · 네컷 포토부스</small></span>
           </button>
           <button type="button" class="format-tab" data-format="square" role="tab" aria-selected="false">
-            <span class="fmt-badge">1:1</span><span><strong>카톡 정사각</strong><small>1080×1080</small></span>
+            <span class="format-ratio" aria-hidden="true"><i></i></span>
+            <span class="format-meta"><span class="format-name-row"><strong>카톡 정사각</strong><span class="fmt-badge">1:1</span></span><small>1080×1080 · 카톡·프사</small></span>
           </button>
         </div>
+        <p class="format-hint" id="formatHint">인스타 스토리·릴스에 꽉 차게 올라가는 9:16 세로 비율이에요.</p>
 
         <div class="preview-stage">
           <div class="preview-glow" aria-hidden="true"></div>
@@ -1396,8 +1513,8 @@ h1, h2, h3, p { margin-top: 0; }
         </section>
 
         <section class="panel-section">
-          <div class="section-title"><span class="section-index">02</span><h3>테마 프리셋</h3></div>
-          <div class="theme-grid" id="themeGrid" role="group" aria-label="테마 프리셋 5종"></div>
+          <div class="section-title"><span class="section-index">02</span><h3>테마 프리셋</h3><span class="xmas-ribbon">2026 XMAS 3종 추가</span></div>
+          <div class="theme-grid" id="themeGrid" role="group" aria-label="테마 프리셋 8종 · 2026 XMAS 한정 3종 포함"></div>
           <div class="color-row">
             <label class="color-item"><span>배경색</span><input type="color" id="colorBg" aria-label="배경색"></label>
             <label class="color-item"><span>프레임색</span><input type="color" id="colorFrame" aria-label="프레임색"></label>
@@ -1406,8 +1523,14 @@ h1, h2, h3, p { margin-top: 0; }
           </div>
         </section>
 
+        <section class="panel-section xmas-section" aria-labelledby="xmasPresetTitle">
+          <div class="section-title"><span class="section-index xmas-idx">03</span><h3 id="xmasPresetTitle">XMAS 원클릭 문구·스티커 프리셋</h3></div>
+          <p class="section-note">칩 하나를 누르면 테마·문구·스티커가 한 번에 바뀌어요. 주소 끝에 <code>?theme=xmas-red</code> <code>?theme=xmas-gold</code> <code>?theme=xmas-green</code> 을 붙여도 같은 프리셋이 자동으로 열려요.</p>
+          <div class="xmas-chips" id="xmasPresetGrid" role="group" aria-label="XMAS 문구·스티커 프리셋"></div>
+        </section>
+
         <section class="panel-section">
-          <div class="section-title"><span class="section-index">03</span><h3>필터 &amp; 필름 그레인</h3></div>
+          <div class="section-title"><span class="section-index">04</span><h3>필터 &amp; 필름 그레인</h3></div>
           <div class="filter-grid" id="filterGrid" role="group" aria-label="사진 필터 5종"></div>
           <label class="switch-row">
             <span><strong>필름 그레인</strong><small>빈티지 필름 질감 더하기</small></span>
@@ -1416,7 +1539,7 @@ h1, h2, h3, p { margin-top: 0; }
         </section>
 
         <section class="panel-section">
-          <div class="section-title"><span class="section-index">04</span><h3>포즈 가이드 &amp; 캡션</h3></div>
+          <div class="section-title"><span class="section-index">05</span><h3>포즈 가이드 &amp; 캡션</h3></div>
           <label class="switch-row compact">
             <span><strong>포즈 가이드 표시</strong></span>
             <input type="checkbox" id="poseGuideToggle"><span class="switch-ui" aria-hidden="true"></span>
@@ -1429,21 +1552,29 @@ h1, h2, h3, p { margin-top: 0; }
         </section>
 
         <section class="panel-section">
-          <div class="section-title"><span class="section-index">05</span><h3>스티커 &amp; 스탬프</h3></div>
+          <div class="section-title"><span class="section-index">06</span><h3>스티커 &amp; 스탬프</h3></div>
           <p class="section-note">네 컷 위에 얹을 데코를 골라 보세요. 다시 누르면 빠져요.</p>
           <div class="stamp-grid" id="stampGrid" role="group" aria-label="스티커와 스탬프 선택"></div>
         </section>
 
         <section class="panel-section export-section" id="exportSection">
-          <div class="section-title"><span class="section-index">06</span><h3>저장 &amp; 공유</h3></div>
+          <div class="section-title"><span class="section-index">07</span><h3>저장 &amp; 공유</h3></div>
           <div class="export-summary">
             <span class="export-format-name" id="exportFormatName">인스타 스토리</span>
             <span class="export-format-size" id="exportFormatSize">1080 × 1920 · PNG</span>
           </div>
+          <p class="export-hint" id="exportHint">인스타 스토리·릴스에 꽉 차게 올라가는 9:16 세로 비율이에요.</p>
           <button type="button" class="btn btn-primary btn-block" id="downloadBtn">↓ PNG 저장 · 1080×1920</button>
           <div class="export-secondary">
             <button type="button" class="btn btn-secondary" id="shareBtn">↗ 공유하기</button>
             <button type="button" class="btn btn-secondary" id="copyLinkBtn">🔗 내 부스 링크</button>
+          </div>
+          <div class="share-card" id="shareCard">
+            <img class="share-thumb" src="og-image.png" alt="카카오톡·인스타 DM 링크 미리보기 썸네일 (1200×630)" width="1200" height="630" loading="lazy">
+            <div class="share-card-copy">
+              <strong>💬 카톡·인스타 DM 공유 썸네일</strong>
+              <p>‘내 부스 링크’를 보내면 이 썸네일(1200×630)과 <b>been a year · 나만의 포토부스</b> 제목으로 미리보기가 떠요. 링크를 누르면 내가 꾸민 테마·문구 주소로 그대로 열려요. (썸네일은 카톡 캐시 때문에 조금 늦게 바뀔 수 있어요.)</p>
+            </div>
           </div>
           <p class="privacy-note">사진은 서버로 전송되지 않아요. 저장한 PNG와 공유 링크에는 사진이 담기지 않습니다.</p>
         </section>
@@ -1499,8 +1630,26 @@ h1, h2, h3, p { margin-top: 0; }
     emoji: "'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif"
   };
 
-  const THEME_ORDER = ['holiday', 'mono', 'cream', 'pink', 'midnight'];
+  const THEME_ORDER = ['xmas-red', 'xmas-gold', 'xmas-green', 'holiday', 'mono', 'cream', 'pink', 'midnight'];
   const THEMES = {
+    'xmas-red': {
+      name: '홀리데이 레드 니트', short: '레드 니트', emoji: '🎄', xmas: true,
+      bg: '#8b1a23', frame: '#fbf2df', accent: '#a67c2c', ink: '#3b1a16',
+      onBgLight: '#fff5e6', onBgDark: '#3b1a16',
+      titleFamily: FONT.serif, titleStyle: 'italic', titleWeight: 600, titleTracking: 0, uppercase: false
+    },
+    'xmas-gold': {
+      name: '스노우 화이트 골드', short: '화이트 골드', emoji: '✨', xmas: true,
+      bg: '#f5f0e5', frame: '#fffdf7', accent: '#b08c44', ink: '#463a28',
+      onBgLight: '#ffffff', onBgDark: '#463a28',
+      titleFamily: FONT.serif, titleStyle: 'normal', titleWeight: 600, titleTracking: 0.4, uppercase: false
+    },
+    'xmas-green': {
+      name: '윈터 포레스트', short: '포레스트', emoji: '🌲', xmas: true,
+      bg: '#0f3a2c', frame: '#f7f1e3', accent: '#c8373f', ink: '#1d2f27',
+      onBgLight: '#f8f4e8', onBgDark: '#1d2f27',
+      titleFamily: FONT.sans, titleStyle: 'normal', titleWeight: 800, titleTracking: 1.4, uppercase: true
+    },
     holiday: {
       name: '홀리데이 니트', short: '홀리데이', emoji: '🎄',
       bg: '#8e1b22', frame: '#fbf3e4', accent: '#b3202d', ink: '#3a1a17',
@@ -1544,10 +1693,22 @@ h1, h2, h3, p { margin-top: 0; }
 
   const FORMAT_ORDER = ['story', 'feed', 'strip', 'square'];
   const FORMATS = {
-    story: { name: '인스타 스토리', short: '스토리', w: 1080, h: 1920, badge: '9:16', file: 'story' },
-    feed: { name: '인스타 피드', short: '피드', w: 1080, h: 1350, badge: '4:5', file: 'feed' },
-    strip: { name: '클래식 네컷 스트립', short: '네컷 스트립', w: 600, h: 1800, badge: 'STRIP', file: 'strip' },
-    square: { name: '카톡 프사·공유 정사각', short: '정사각', w: 1080, h: 1080, badge: '1:1', file: 'square' }
+    story: {
+      name: '인스타 스토리', short: '스토리', w: 1080, h: 1920, badge: '9:16', file: 'story', rec: true,
+      hint: '인스타 스토리·릴스에 꽉 차게 올라가는 9:16 세로 비율이에요.'
+    },
+    feed: {
+      name: '인스타 피드', short: '피드', w: 1080, h: 1350, badge: '4:5', file: 'feed',
+      hint: '인스타 피드에서 잘리지 않고 보이는 4:5 세로 비율이에요.'
+    },
+    strip: {
+      name: '클래식 네컷 스트립', short: '네컷 스트립', w: 600, h: 1800, badge: 'STRIP', file: 'strip',
+      hint: '클래식 포토부스 네컷 스트립 — 네 컷을 길게 담는 1:3 비율이에요.'
+    },
+    square: {
+      name: '카톡 프사·공유 정사각', short: '정사각', w: 1080, h: 1080, badge: '1:1', file: 'square',
+      hint: '카톡 프로필·공유 썸네일로 딱 좋은 1:1 정사각 비율이에요.'
+    }
   };
 
   const STAMPS = [
@@ -1558,6 +1719,94 @@ h1, h2, h3, p { margin-top: 0; }
     { id: 'heart', glyph: '❤️', name: '하트' },
     { id: '2026', glyph: '2026', name: '2026 스탬프' }
   ];
+
+  /* ---------- 2026 XMAS 한정 프리셋 (테마 + 문구 + 스티커 한 번에) ---------- */
+  const XMAS_PRESETS = [
+    {
+      id: 'merry', label: 'Merry Christmas 2026', emoji: '🎄', theme: 'xmas-red', sub: '레드 니트 · 트리·스파클·하트',
+      patch: {
+        boothTitle: 'Merry Christmas 2026',
+        boothSubtitle: '2026.12.24 · 따뜻한 니트처럼 포근한 연말',
+        dateText: '2026.12.24',
+        signature: 'Merry Christmas & Happy New Year',
+        tags: '#XMAS2026 #홀리데이레드니트',
+        poses: ['merry xmas!', 'cheek to cheek', 'hug me tight', 'make a wish'],
+        stickers: ['tree', 'sparkle', 'heart']
+      }
+    },
+    {
+      id: 'beenayear', label: 'Been a year with you', emoji: '✨', theme: 'xmas-gold', sub: '화이트 골드 · 눈꽃·스파클·2026',
+      patch: {
+        boothTitle: 'Been a year with you',
+        boothSubtitle: '2026.12.24 · 눈처럼 반짝인 우리의 한 해',
+        dateText: '2026.12.24',
+        signature: 'with love, 2026',
+        tags: '#BeenAYear #XMAS2026',
+        poses: ['been a year', 'so bright', 'cheek to cheek', 'wish upon snow'],
+        stickers: ['snow', 'sparkle', '2026']
+      }
+    },
+    {
+      id: 'eve', label: '12.24~25', emoji: '🌲', theme: 'xmas-green', sub: '윈터 포레스트 · 트리·리본·눈꽃',
+      patch: {
+        boothTitle: '12.24~25',
+        boothSubtitle: '2026 XMAS · 윈터 포레스트의 두 밤',
+        dateText: '2026.12.24~25',
+        signature: 'see you under the tree',
+        tags: '#2026XMAS #윈터포레스트',
+        poses: ['christmas eve', 'twinkle tree', 'red ribbon', 'xmas morning'],
+        stickers: ['tree', 'ribbon', 'snow']
+      }
+    }
+  ];
+
+  /* 사람이 주소에 직접 써 넣기 쉬운 테마 별칭 */
+  const THEME_ALIASES = {
+    'xmas-red': 'xmas-red', 'xmasred': 'xmas-red', 'xmas_red': 'xmas-red', 'xmas': 'xmas-red', 'christmas': 'xmas-red', 'red': 'xmas-red', 'red-knit': 'xmas-red',
+    'xmas-gold': 'xmas-gold', 'xmasgold': 'xmas-gold', 'xmas_gold': 'xmas-gold', 'gold': 'xmas-gold', 'snow-gold': 'xmas-gold', 'white-gold': 'xmas-gold',
+    'xmas-green': 'xmas-green', 'xmasgreen': 'xmas-green', 'xmas_green': 'xmas-green', 'green': 'xmas-green', 'forest': 'xmas-green', 'winter-forest': 'xmas-green'
+  };
+
+  function resolveThemeKey(raw) {
+    const v = String(raw == null ? '' : raw).trim().toLowerCase();
+    const alias = THEME_ALIASES[v] || v;
+    return THEME_ORDER.indexOf(alias) >= 0 ? alias : null;
+  }
+
+  function presetForId(id) {
+    const v = String(id == null ? '' : id).trim().toLowerCase();
+    for (let i = 0; i < XMAS_PRESETS.length; i++) {
+      const pr = XMAS_PRESETS[i];
+      if (pr.id === v || pr.theme === (THEME_ALIASES[v] || v)) return pr;
+    }
+    return null;
+  }
+
+  function presetForTheme(themeKey) {
+    for (let i = 0; i < XMAS_PRESETS.length; i++) if (XMAS_PRESETS[i].theme === themeKey) return XMAS_PRESETS[i];
+    return null;
+  }
+
+  function applyPresetToConfig(cfg, pr) {
+    const p = pr.patch, th = THEMES[pr.theme];
+    cfg.theme = pr.theme;
+    cfg.bg = th.bg; cfg.frame = th.frame; cfg.accent = th.accent;
+    cfg.boothTitle = p.boothTitle; cfg.boothSubtitle = p.boothSubtitle; cfg.dateText = p.dateText;
+    cfg.signature = p.signature; cfg.tags = p.tags;
+    cfg.poses = p.poses.slice(); cfg.stickers = p.stickers.slice();
+    return cfg;
+  }
+
+  function presetForConfig(cfg) {
+    for (let i = 0; i < XMAS_PRESETS.length; i++) {
+      const pr = XMAS_PRESETS[i], p = pr.patch, th = THEMES[pr.theme];
+      if (cfg.theme === pr.theme && cfg.bg === th.bg && cfg.frame === th.frame && cfg.accent === th.accent &&
+        cfg.boothTitle === p.boothTitle && cfg.boothSubtitle === p.boothSubtitle && cfg.dateText === p.dateText &&
+        cfg.signature === p.signature && cfg.tags === p.tags &&
+        cfg.stickers.join(',') === p.stickers.join(',') && cfg.poses.join('|') === p.poses.join('|')) return pr;
+    }
+    return null;
+  }
 
   /* ---------- small utilities ---------- */
   function pad2(n) { return String(n).padStart(2, '0'); }
@@ -1633,7 +1882,7 @@ h1, h2, h3, p { margin-top: 0; }
   function sanitizeConfig(raw) {
     const d = getDefaultConfig();
     const src = (raw && typeof raw === 'object') ? raw : {};
-    const theme = THEME_ORDER.indexOf(src.theme) >= 0 ? src.theme : d.theme;
+    const theme = resolveThemeKey(src.theme) || d.theme;
     const base = THEMES[theme];
     const pickStr = function (v, fallback, max) {
       return typeof v === 'string' ? v.slice(0, max) : fallback;
@@ -1723,7 +1972,13 @@ h1, h2, h3, p { margin-top: 0; }
      "내 부스 링크 복사"는 기본값과 다른 항목만 담은 읽기 쉬운 쿼리 URL을 만듭니다. */
   const FILTER_PARAM_ALIASES = { original: 'original', bw: 'mono', mono: 'mono', vintage: 'vintage', cool: 'cool', glow: 'soft', soft: 'soft' };
   const FILTER_PARAM_OUT = { original: 'original', mono: 'bw', vintage: 'vintage', cool: 'cool', soft: 'glow' };
-  const READABLE_PARAM_KEYS = ['title', 'name', 'sub', 'subtitle', 'date', 'sig', 'signature', 'tag', 'tags', 'theme', 'filter', 'format', 'bg', 'frame', 'accent', 'c1', 'c2', 'c3', 'c4', 'grain', 'pose', 'cap', 'stickers'];
+  const READABLE_PARAM_KEYS = ['title', 'name', 'sub', 'subtitle', 'date', 'sig', 'signature', 'tag', 'tags', 'theme', 'preset', 'filter', 'format', 'bg', 'frame', 'accent', 'c1', 'c2', 'c3', 'c4', 'grain', 'pose', 'cap', 'stickers'];
+  const COPY_PARAM_KEYS = ['title', 'name', 'sub', 'subtitle', 'date', 'sig', 'signature', 'tag', 'tags', 'c1', 'c2', 'c3', 'c4', 'stickers'];
+
+  function hasCopyParams(params) {
+    for (let i = 0; i < COPY_PARAM_KEYS.length; i++) if (params.has(COPY_PARAM_KEYS[i])) return true;
+    return false;
+  }
 
   function hasReadableParams(params) {
     for (let i = 0; i < READABLE_PARAM_KEYS.length; i++) if (params.has(READABLE_PARAM_KEYS[i])) return true;
@@ -1782,6 +2037,12 @@ h1, h2, h3, p { margin-top: 0; }
     let applied = false;
     const mark = function () { applied = true; };
 
+    // ?preset=<아이디> — 문구·스티커·테마를 한 번에. 뒤에 오는 개별 파라미터가 덮어쓸 수 있다.
+    // ?preset=none 은 "테마 색만 바꾸고 문구는 건드리지 않기" 표시(테마 버튼만 누른 상태를 링크로 담을 때).
+    const presetRaw = params.has('preset') ? String(params.get('preset') || '').trim().toLowerCase() : null;
+    const presetChosen = presetRaw ? presetForId(presetRaw) : null;
+    if (presetChosen) { mark(); applyPresetToConfig(cfg, presetChosen); }
+
     const title = firstParam(params, ['title', 'name']);
     if (title !== null) { mark(); cfg.boothTitle = title.slice(0, 40); }
 
@@ -1801,11 +2062,15 @@ h1, h2, h3, p { margin-top: 0; }
     if (tag !== null) { mark(); cfg.tags = tag.slice(0, 48); }
 
     if (params.has('theme')) {
-      const th = String(params.get('theme') || '').trim().toLowerCase();
-      if (THEME_ORDER.indexOf(th) >= 0) {
+      const th = resolveThemeKey(params.get('theme'));
+      if (th) {
         mark();
         cfg.theme = th;
         cfg.bg = THEMES[th].bg; cfg.frame = THEMES[th].frame; cfg.accent = THEMES[th].accent;
+        // 자동 연동: XMAS 테마만 지정하면(?theme=xmas-red 등) 짝 프리셋(문구·스티커)까지 함께 적용.
+        // 단 ?preset= 값을 직접 준 경우나 문구/스티커 파라미터가 따로 있으면 그쪽을 존중한다.
+        const linked = presetForTheme(th);
+        if (linked && presetRaw === null && !hasCopyParams(params)) applyPresetToConfig(cfg, linked);
       }
     }
 
@@ -1841,16 +2106,20 @@ h1, h2, h3, p { margin-top: 0; }
 
   function buildShareUrl() {
     const base = location.href.split('#')[0].split('?')[0];
-    const d = getDefaultConfig();
+    const preset = presetForConfig(config);
+    // XMAS 프리셋과 똑같은 상태면 짧은 "?theme=xmas-red" 링크 하나로. (열면 프리셋이 자동으로 따라온다)
+    // 그 밖에는 기본값(또는 프리셋 기준값)과 다른 항목만 읽기 쉬운 파라미터로 담는다.
+    const d = preset ? applyPresetToConfig(getDefaultConfig(), preset) : getDefaultConfig();
     const p = new URLSearchParams();
     const add = function (k, v) { p.append(k, v); };
+    if (preset) add('theme', preset.theme);
+    else if (config.theme !== d.theme) add('theme', config.theme);
+    const themeBase = THEMES[config.theme] || THEMES[d.theme];
     if (config.boothTitle !== d.boothTitle) add('title', config.boothTitle);
     if (config.boothSubtitle !== d.boothSubtitle) add('sub', config.boothSubtitle);
     if (config.dateText !== d.dateText) add('date', config.dateText);
     if (config.signature !== d.signature) add('sig', config.signature);
     if (config.tags !== d.tags) add('tag', config.tags);
-    if (config.theme !== d.theme) add('theme', config.theme);
-    const themeBase = THEMES[config.theme] || THEMES[d.theme];
     if (config.bg !== themeBase.bg) add('bg', config.bg.replace('#', ''));
     if (config.frame !== themeBase.frame) add('frame', config.frame.replace('#', ''));
     if (config.accent !== themeBase.accent) add('accent', config.accent.replace('#', ''));
@@ -1861,12 +2130,36 @@ h1, h2, h3, p { margin-top: 0; }
     if (config.showPoseGuide !== d.showPoseGuide) add('pose', config.showPoseGuide ? '1' : '0');
     if (config.showCaptions !== d.showCaptions) add('cap', config.showCaptions ? '1' : '0');
     if (config.stickers.join(',') !== d.stickers.join(',')) add('stickers', config.stickers.join(','));
+    // XMAS 테마 색만 바꾸고 문구는 안 바꾼 상태 → theme 파라미터만으로는 프리셋이 자동 적용되므로
+    // preset=none 표시를 붙여 "테마만" 임을 알린다.
+    if (!preset && THEMES[config.theme] && THEMES[config.theme].xmas && !p.has('preset')) {
+      p.append('preset', 'none');
+    }
     const qs = p.toString();
     return qs ? base + '?' + qs : base;
   }
 
   function saveConfig() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch (err) { /* ignore quota / privacy mode */ }
+    scheduleUrlSync();
+  }
+
+  /* ---------- 주소창 자동 연동 (읽기 쉬운 파라미터) ----------
+     설정이 바뀌면 주소창의 쿼리도 지금 설정 그대로 맞춰 둡니다. 주소를 복사해 보내면 같은 부스가 열려요. */
+  let urlSyncTimer = null;
+  let urlSyncReady = false;
+  function syncUrlState() {
+    try {
+      const share = buildShareUrl();
+      const sep = share.indexOf('?') >= 0 ? '&' : '?';
+      const target = share + (initialDemo ? sep + 'demo=1' : '') + (location.hash || '');
+      if (target !== location.href) history.replaceState(null, '', target);
+    } catch (err) { /* ignore */ }
+  }
+  function scheduleUrlSync(delay) {
+    if (!urlSyncReady) return;
+    clearTimeout(urlSyncTimer);
+    urlSyncTimer = setTimeout(syncUrlState, delay === undefined ? 140 : delay);
   }
 
   /* ---------- DOM refs ---------- */
@@ -1895,7 +2188,8 @@ h1, h2, h3, p { margin-top: 0; }
     poseGuideToggle: $('poseGuideToggle'), captionsToggle: $('captionsToggle'), poseInputs: $('poseInputs'),
     stampGrid: $('stampGrid'),
     sheetBackdrop: $('sheetBackdrop'), toast: $('toast'),
-    visitBadges: $('visitBadges'), visitBadge: $('visitBadge'), visitCount: $('visitCount'), saveBadge: $('saveBadge'), saveCount: $('saveCount')
+    visitBadges: $('visitBadges'), visitBadge: $('visitBadge'), visitCount: $('visitCount'), saveBadge: $('saveBadge'), saveCount: $('saveCount'),
+    xmasPresetGrid: $('xmasPresetGrid'), formatHint: $('formatHint'), exportHint: $('exportHint')
   };
 
   /* ---------- state ---------- */
@@ -1933,7 +2227,8 @@ h1, h2, h3, p { margin-top: 0; }
       cardFill: mix(frame, '#ffffff', frameLight ? 0.52 : 0.18),
       borderLine: frameLight ? 'rgba(35,22,14,.09)' : 'rgba(255,255,255,.16)',
       titleFamily: theme.titleFamily, titleStyle: theme.titleStyle, titleWeight: theme.titleWeight,
-      titleTracking: theme.titleTracking, uppercase: theme.uppercase
+      titleTracking: theme.titleTracking, uppercase: theme.uppercase,
+      xmas: !!theme.xmas
     };
   }
 
@@ -2176,12 +2471,292 @@ h1, h2, h3, p { margin-top: 0; }
   }
 
   /* ======================================================================
+     XMAS PATTERN HELPERS (2026 한정 테마 3종)
+     ====================================================================== */
+  function drawSnowflake(ctx, x, y, r, color, alpha, rot, weight) {
+    ctx.save();
+    ctx.translate(x, y);
+    if (rot) ctx.rotate(rot);
+    ctx.strokeStyle = rgba(color, alpha);
+    ctx.fillStyle = rgba(color, alpha);
+    ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(0.8, r * (weight === undefined ? 0.085 : weight));
+    for (let i = 0; i < 6; i++) {
+      ctx.rotate(Math.PI / 3);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -r); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 0.52); ctx.lineTo(-r * 0.2, -r * 0.72);
+      ctx.moveTo(0, -r * 0.52); ctx.lineTo(r * 0.2, -r * 0.72);
+      ctx.moveTo(0, -r * 0.8); ctx.lineTo(-r * 0.13, -r * 0.95);
+      ctx.moveTo(0, -r * 0.8); ctx.lineTo(r * 0.13, -r * 0.95);
+      ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(0, 0, Math.max(1, r * 0.1), 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawRibbonBow(ctx, x, y, s, color, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = rgba(color, alpha);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(-s * 0.5, -s * 0.62, -s * 1.1, -s * 0.42, -s * 0.98, 0);
+    ctx.bezierCurveTo(-s * 1.1, s * 0.42, -s * 0.5, s * 0.62, 0, 0);
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(s * 0.5, -s * 0.62, s * 1.1, -s * 0.42, s * 0.98, 0);
+    ctx.bezierCurveTo(s * 1.1, s * 0.42, s * 0.5, s * 0.62, 0, 0);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.08, s * 0.08); ctx.lineTo(-s * 0.5, s * 0.86); ctx.lineTo(-s * 0.2, s * 0.78); ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(s * 0.08, s * 0.08); ctx.lineTo(s * 0.5, s * 0.86); ctx.lineTo(s * 0.2, s * 0.78); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.2, s * 0.26, 0, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPineTree(ctx, x, baseY, h, color, alpha) {
+    const half = h * 0.34;
+    ctx.save();
+    ctx.fillStyle = rgba(color, alpha);
+    const tiers = [
+      { top: 0, bottom: 0.48, w: 0.56 },
+      { top: 0.22, bottom: 0.76, w: 0.8 },
+      { top: 0.46, bottom: 1.0, w: 1.0 }
+    ];
+    tiers.forEach(function (t) {
+      const apex = baseY - h + h * t.top;
+      const bottom = baseY - h + h * t.bottom;
+      ctx.beginPath();
+      ctx.moveTo(x, apex);
+      ctx.lineTo(x + half * t.w, bottom);
+      ctx.lineTo(x - half * t.w, bottom);
+      ctx.closePath(); ctx.fill();
+    });
+    ctx.fillRect(x - h * 0.035, baseY - h * 0.02, h * 0.07, h * 0.1);
+    ctx.restore();
+  }
+
+  function drawRibbonTicker(ctx, W, yc, bandH, opts) {
+    const o = opts || {};
+    const top = yc - bandH / 2;
+    ctx.save();
+    ctx.fillStyle = o.color || '#b1262e';
+    ctx.fillRect(0, top, W, bandH);
+    const sheen = ctx.createLinearGradient(0, top, 0, top + bandH);
+    sheen.addColorStop(0, 'rgba(255,255,255,.16)');
+    sheen.addColorStop(0.5, 'rgba(255,255,255,0)');
+    sheen.addColorStop(1, 'rgba(0,0,0,.22)');
+    ctx.fillStyle = sheen; ctx.fillRect(0, top, W, bandH);
+    const edge = Math.max(1.2, bandH * 0.05);
+    ctx.fillStyle = 'rgba(233, 201, 126, 0.9)';
+    ctx.fillRect(0, top, W, edge);
+    ctx.fillRect(0, top + bandH - edge, W, edge);
+    if (o.bow) {
+      // 가운데 큰 리본 매듭 + 양옆 작은 매듭 + 반짝 스파클
+      const bowS = bandH * 0.5;
+      drawRibbonBow(ctx, W / 2, yc, bowS * 1.3, '#e8c06a', 0.95);
+      drawRibbonBow(ctx, W / 2, yc, bowS * 1.05, o.color || '#b1262e', 0.97);
+      [0.2, 0.8].forEach(function (f) {
+        drawRibbonBow(ctx, W * f, yc, bowS * 0.66, '#e8c06a', 0.9);
+        drawRibbonBow(ctx, W * f, yc, bowS * 0.52, o.color || '#b1262e', 0.95);
+      });
+      [0.1, 0.35, 0.65, 0.9].forEach(function (f) {
+        drawSparkle(ctx, W * f, yc, Math.max(3, bandH * 0.13), 'rgba(255, 236, 200, 0.9)');
+      });
+    } else {
+      const text = o.text || '2026 XMAS · MERRY CHRISTMAS · ';
+      const fontSize = Math.max(9, Math.round(bandH * 0.42));
+      setFont(ctx, 800, fontSize, FONT.sans);
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(255, 245, 228, 0.94)';
+      const tw = ctx.measureText(text).width;
+      let x = (o.offset || 0) % tw;
+      if (x > 0) x -= tw;
+      for (; x < W; x += tw) ctx.fillText(text, x, yc + 1);
+    }
+    ctx.restore();
+  }
+
+  function ribbonBandsFor(W, H) {
+    const key = W + 'x' + H;
+    if (key === '1080x1350') return [{ y: 28, h: 40, bow: true }, { y: H - 28, h: 40, bow: false }];
+    if (key === '1080x1080') return [{ y: H - 60, h: 24, bow: false }];
+    if (key === '600x1800') return [{ y: 40, h: 28, bow: true }, { y: H - 78, h: 32, bow: false }];
+    return [{ y: 64, h: 40, bow: true }, { y: H - 82, h: 44, bow: false }];
+  }
+
+  /* ---------- 🎄 홀리데이 레드 니트: 버건디·레드 니트 + 골드 포인트 ---------- */
+  function drawXmasRedPattern(ctx, W, H, p, rnd) {
+    const gold = '#e6c06a';
+    const g = ctx.createRadialGradient(W * 0.28, H * 0.14, 0, W * 0.28, H * 0.14, Math.max(W, H));
+    g.addColorStop(0, mix(p.bg, '#c53d40', 0.42));
+    g.addColorStop(0.5, p.bg);
+    g.addColorStop(1, mix(p.bg, '#2c0609', 0.55));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // 촘촘한 니트 V 스티치
+    const stepX = 46, stepY = 36;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (let row = 0, y = -10; y < H + 40; y += stepY, row++) {
+      const off = (row % 2) ? stepX / 2 : 0;
+      for (let x = -16 + off; x < W + 34; x += stepX) {
+        ctx.strokeStyle = rgba(p.frame, (p.bgLight ? 0.06 : 0.1) + (row % 3) * 0.014);
+        ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.moveTo(x - 10, y - 5); ctx.lineTo(x, y + 6); ctx.lineTo(x + 10, y - 5); ctx.stroke();
+        ctx.strokeStyle = rgba('#000000', p.bgLight ? 0.04 : 0.075);
+        ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(x - 10, y + 6); ctx.lineTo(x, y + 17); ctx.lineTo(x + 10, y + 6); ctx.stroke();
+      }
+    }
+
+    // 세로 케이블(꼰 실) 기둥
+    const cableGap = Math.max(158, Math.round(W / 5.6));
+    const amp = cableGap * 0.12;
+    const waveLen = 96;
+    for (let cx = cableGap * 0.5; cx < W + cableGap; cx += cableGap) {
+      for (let pass = 0; pass < 2; pass++) {
+        ctx.strokeStyle = pass === 0 ? rgba(p.frame, p.bgLight ? 0.1 : 0.16) : rgba('#000000', 0.12);
+        ctx.lineWidth = Math.max(3.5, W * 0.0052);
+        ctx.beginPath();
+        for (let y = -24; y <= H + 24; y += 6) {
+          const ang = (y / waveLen) * TAU + pass * Math.PI;
+          const px = cx + Math.sin(ang) * amp;
+          if (y === -24) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    // 페어아일 밴드 (크림 지그재그 + 골드 다이아몬드)
+    for (let by = 132; by < H + 60; by += 372) {
+      ctx.strokeStyle = rgba(p.frame, 0.28); ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(0, by - 22); ctx.lineTo(W, by - 22); ctx.moveTo(0, by + 22); ctx.lineTo(W, by + 22); ctx.stroke();
+      ctx.beginPath();
+      for (let x = -20; x <= W + 20; x += 30) { ctx.moveTo(x, by); ctx.lineTo(x + 15, by - 9); ctx.lineTo(x + 30, by); }
+      ctx.stroke();
+      for (let x = 45; x < W; x += 60) {
+        ctx.save(); ctx.translate(x, by - 9); ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = rgba(gold, 0.42); ctx.fillRect(-3, -3, 6, 6);
+        ctx.restore();
+      }
+    }
+
+    // 골드 스파클 + 미세 점
+    const sparkleCount = Math.floor(W * H / 34000);
+    for (let i = 0; i < sparkleCount; i++) {
+      const x = rnd() * W, y = rnd() * H, s = 2 + rnd() * 4.5;
+      drawSparkle(ctx, x, y, s, rgba(gold, 0.2 + rnd() * 0.26));
+    }
+    const dotCount = Math.floor(W * H / 9000);
+    for (let i = 0; i < dotCount; i++) {
+      ctx.fillStyle = rgba(gold, 0.12 + rnd() * 0.2);
+      ctx.beginPath(); ctx.arc(rnd() * W, rnd() * H, 0.8 + rnd() * 1.4, 0, TAU); ctx.fill();
+    }
+  }
+
+  /* ---------- ✨ 스노우 화이트 골드: 화이트 + 샴페인 골드 눈송이 + 미니멀 프레임 ---------- */
+  function drawXmasGoldPattern(ctx, W, H, p, rnd) {
+    const gold = '#b58f49';
+    const g = ctx.createLinearGradient(0, 0, W * 0.35, H);
+    g.addColorStop(0, mix(p.bg, '#ffffff', 0.72));
+    g.addColorStop(0.5, p.bg);
+    g.addColorStop(1, mix(p.bg, '#e7d8b8', 0.55));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    const glow = ctx.createRadialGradient(W * 0.82, H * 0.1, 0, W * 0.82, H * 0.1, Math.max(W, H) * 0.55);
+    glow.addColorStop(0, 'rgba(214, 178, 106, 0.22)');
+    glow.addColorStop(0.5, 'rgba(214, 178, 106, 0.07)');
+    glow.addColorStop(1, 'rgba(214, 178, 106, 0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    const glow2 = ctx.createRadialGradient(W * 0.1, H * 0.9, 0, W * 0.1, H * 0.9, Math.max(W, H) * 0.5);
+    glow2.addColorStop(0, 'rgba(214, 178, 106, 0.16)');
+    glow2.addColorStop(1, 'rgba(214, 178, 106, 0)');
+    ctx.fillStyle = glow2; ctx.fillRect(0, 0, W, H);
+
+    // 큰 눈송이 → 중간 → 눈가루
+    const bigCount = Math.max(8, Math.floor(W * H / 95000));
+    for (let i = 0; i < bigCount; i++) {
+      const x = rnd() * W, y = rnd() * H;
+      const r = 14 + rnd() * (W * 0.036);
+      drawSnowflake(ctx, x, y, r, gold, 0.2 + rnd() * 0.2, rnd() * Math.PI, 0.07);
+    }
+    const midCount = Math.floor(W * H / 23000);
+    for (let i = 0; i < midCount; i++) {
+      const x = rnd() * W, y = rnd() * H;
+      drawSnowflake(ctx, x, y, 5 + rnd() * 9, gold, 0.22 + rnd() * 0.26, rnd() * Math.PI, 0.09);
+    }
+    const dust = Math.floor(W * H / 5200);
+    for (let i = 0; i < dust; i++) {
+      const x = rnd() * W, y = rnd() * H;
+      ctx.fillStyle = rnd() < 0.5 ? rgba(gold, 0.14 + rnd() * 0.22) : 'rgba(255,255,255,' + (0.4 + rnd() * 0.4).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(x, y, 0.8 + rnd() * 1.6, 0, TAU); ctx.fill();
+    }
+    const sp = Math.floor(W * H / 40000);
+    for (let i = 0; i < sp; i++) drawSparkle(ctx, rnd() * W, rnd() * H, 2 + rnd() * 4, rgba(gold, 0.3 + rnd() * 0.3));
+
+    // 미니멀한 골드 이중 헤어라인 프레임 — 네 모서리에 작은 스파클
+    const inset = Math.max(12, Math.round(W * 0.018));
+    ctx.strokeStyle = rgba(gold, 0.5); ctx.lineWidth = Math.max(1.2, W / 800);
+    ctx.strokeRect(inset, inset, W - inset * 2, H - inset * 2);
+    ctx.strokeStyle = rgba(gold, 0.22); ctx.lineWidth = 1;
+    ctx.strokeRect(inset + 7, inset + 7, W - (inset + 7) * 2, H - (inset + 7) * 2);
+    [[inset, inset], [W - inset, inset], [inset, H - inset], [W - inset, H - inset]].forEach(function (c) {
+      drawSparkle(ctx, c[0], c[1], 6, rgba(gold, 0.8));
+    });
+  }
+
+  /* ---------- 🌲 윈터 포레스트: 딥 그린 + 레드 리본 + 2026 XMAS 타이포 ---------- */
+  function drawXmasGreenPattern(ctx, W, H, p, rnd) {
+    const g = ctx.createRadialGradient(W * 0.5, H * 0.04, 0, W * 0.5, H * 0.58, Math.max(W, H) * 0.95);
+    g.addColorStop(0, mix(p.bg, '#3a8a66', 0.42));
+    g.addColorStop(0.45, p.bg);
+    g.addColorStop(1, mix(p.bg, '#04150f', 0.72));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // 은은한 세로 결(솔잎결)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,.03)'; ctx.lineWidth = 1;
+    for (let x = -H; x < W + H; x += 34) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H * 0.42, H); ctx.stroke(); }
+    ctx.restore();
+
+    // 소나무 실루엣 — 아래에서 솟아오른다
+    const treeCount = Math.max(5, Math.round(W / 150));
+    for (let i = 0; i < treeCount; i++) {
+      const tx = (i + 0.5) * (W / treeCount) + (rnd() - 0.5) * (W / treeCount) * 0.6;
+      const th = H * (0.12 + rnd() * 0.1);
+      drawPineTree(ctx, tx, H + 4, th, '#04150f', 0.56);
+    }
+
+    // 눈 + 작은 눈송이 + 골드 스파클
+    const snowCount = Math.floor(W * H / 8000);
+    for (let i = 0; i < snowCount; i++) {
+      const x = rnd() * W, y = rnd() * H, r = 0.8 + rnd() * 2.1;
+      ctx.fillStyle = 'rgba(246, 241, 228,' + (0.14 + rnd() * 0.34).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+      if (rnd() < 0.08) drawSnowflake(ctx, x, y, 5 + rnd() * 7, '#f6f1e3', 0.3 + rnd() * 0.25, rnd() * Math.PI, 0.09);
+    }
+    const stars = Math.floor(W * H / 60000);
+    for (let i = 0; i < stars; i++) drawSparkle(ctx, rnd() * W, rnd() * H, 2 + rnd() * 4, rgba('#e9c97a', 0.22 + rnd() * 0.24));
+
+    // 레드 리본 밴드 — 위: 매듭 장식 / 아래: "2026 XMAS" 타이포 티커
+    ribbonBandsFor(W, H).forEach(function (b) {
+      drawRibbonTicker(ctx, W, b.y, b.h, { bow: b.bow, color: '#b3262e' });
+    });
+  }
+
+  /* ======================================================================
      BACKGROUND PATTERNS
      ====================================================================== */
   function drawPatternRaw(ctx, W, H, p, themeKey) {
     ctx.fillStyle = p.bg;
     ctx.fillRect(0, 0, W, H);
-    const rnd = mulberry32(({ holiday: 101, mono: 202, cream: 303, pink: 404, midnight: 505 })[themeKey] || 1);
+    const rnd = mulberry32(({ 'xmas-red': 111, 'xmas-gold': 222, 'xmas-green': 333, holiday: 101, mono: 202, cream: 303, pink: 404, midnight: 505 })[themeKey] || 1);
+
+    if (themeKey === 'xmas-red') { drawXmasRedPattern(ctx, W, H, p, rnd); return; }
+    if (themeKey === 'xmas-gold') { drawXmasGoldPattern(ctx, W, H, p, rnd); return; }
+    if (themeKey === 'xmas-green') { drawXmasGreenPattern(ctx, W, H, p, rnd); return; }
 
     if (themeKey === 'holiday') {
       const lightA = p.bgLight ? 0.075 : 0.1;
@@ -2365,7 +2940,7 @@ h1, h2, h3, p { margin-top: 0; }
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
     drawPatternRaw(c.getContext('2d'), W, H, p, p.key);
-    if (patternCache.size >= 5) patternCache.clear();
+    if (patternCache.size >= 12) patternCache.clear();
     patternCache.set(key, c);
     return c;
   }
@@ -2999,11 +3574,20 @@ h1, h2, h3, p { margin-top: 0; }
   function buildDynamicControls() {
     el.themeGrid.innerHTML = THEME_ORDER.map(function (key) {
       const t = THEMES[key];
-      return '<button type="button" class="theme-btn" data-theme="' + key + '" title="' + escapeHTML(t.name) + '" aria-pressed="false">' +
+      return '<button type="button" class="theme-btn" data-theme="' + key + '"' + (t.xmas ? ' data-xmas="1"' : '') + ' title="' + escapeHTML(t.name + (t.xmas ? ' · 2026 XMAS 한정' : '')) + '" aria-pressed="false">' +
         '<span class="theme-swatch" data-swatch="' + key + '" aria-hidden="true"></span>' +
         '<span>' + t.emoji + ' ' + escapeHTML(t.short) + '</span>' +
         '</button>';
     }).join('');
+
+    if (el.xmasPresetGrid) {
+      el.xmasPresetGrid.innerHTML = XMAS_PRESETS.map(function (pr) {
+        return '<button type="button" class="xmas-chip" data-xmas-preset="' + pr.id + '" aria-pressed="false" title="' + escapeHTML(pr.label + ' · ' + THEMES[pr.theme].name) + '">' +
+          '<span class="xmas-chip-emoji" aria-hidden="true">' + pr.emoji + '</span>' +
+          '<span class="xmas-chip-text"><strong>' + escapeHTML(pr.label) + '</strong><small>' + escapeHTML(pr.sub) + '</small></span>' +
+          '</button>';
+      }).join('');
+    }
 
     el.filterGrid.innerHTML = FILTER_ORDER.map(function (key) {
       const f = FILTERS[key];
@@ -3052,6 +3636,8 @@ h1, h2, h3, p { margin-top: 0; }
     el.exportFormatName.textContent = fmt.name;
     el.exportFormatSize.textContent = fmt.w + ' × ' + fmt.h + ' · PNG';
     el.downloadBtn.textContent = '↓ PNG 저장 · ' + fmt.w + '×' + fmt.h;
+    if (el.formatHint) el.formatHint.textContent = fmt.hint;
+    if (el.exportHint) el.exportHint.textContent = fmt.hint;
     el.formatTabs.querySelectorAll('.format-tab').forEach(function (btn) {
       const active = btn.dataset.format === config.format;
       btn.classList.toggle('is-active', active);
@@ -3120,6 +3706,15 @@ h1, h2, h3, p { margin-top: 0; }
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', String(active));
     });
+    if (el.xmasPresetGrid) {
+      const activePreset = presetForConfig(config);
+      el.xmasPresetGrid.querySelectorAll('.xmas-chip').forEach(function (btn) {
+        const pr = presetForId(btn.dataset.xmasPreset);
+        const active = !!pr && pr === activePreset;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
     el.poseInputs.querySelectorAll('input').forEach(function (input, i) {
       setInputValue(input, config.poses[i] || '');
     });
@@ -3137,6 +3732,17 @@ h1, h2, h3, p { margin-top: 0; }
     if (o.sync !== false) syncControls();
     else updateCaptureUI();
     scheduleRender();
+  }
+
+  /* XMAS 원클릭 프리셋: 테마·문구·스티커를 한 번에 적용하고 주소(?theme=xmas-…)도 맞춘다 */
+  function applyXmasPreset(id) {
+    const pr = presetForId(id);
+    if (!pr) return;
+    applyPresetToConfig(config, pr);
+    commitConfig();
+    renderShotTray();
+    syncUrlState();
+    toast('🎄 ' + pr.label + ' 프리셋 적용 · 주소도 ?theme=' + pr.theme + ' 로 맞췄어요.', 3000);
   }
 
   /* ======================================================================
@@ -4101,7 +4707,17 @@ h1, h2, h3, p { margin-top: 0; }
       config.frame = THEMES[key].frame;
       config.accent = THEMES[key].accent;
       commitConfig();
+      if (THEMES[key].xmas) toast('🎄 ' + THEMES[key].name + ' 테마 적용 · 문구·스티커까지 바꾸려면 아래 XMAS 프리셋 칩을 눌러 주세요.', 2800);
     });
+
+    /* XMAS 원클릭 문구·스티커 프리셋 */
+    if (el.xmasPresetGrid) {
+      el.xmasPresetGrid.addEventListener('click', function (event) {
+        const btn = event.target.closest('.xmas-chip');
+        if (!btn) return;
+        applyXmasPreset(btn.dataset.xmasPreset);
+      });
+    }
 
     /* filters */
     el.filterGrid.addEventListener('click', function (event) {
@@ -4437,13 +5053,17 @@ h1, h2, h3, p { margin-top: 0; }
     }
     cleanConfigParamFromUrl();
     initVisitCounter();
+    urlSyncReady = true;
     // helpful public hooks for power users / tests
     window.MyPhotoBooth = {
       getConfig: function () { return JSON.parse(JSON.stringify(config)); },
       getShots: function () { return shots.map(function (s) { return s ? { w: s.w, h: s.h } : null; }); },
       buildShareUrl: buildShareUrl,
       render: function () { renderOutput(); return true; },
-      showDemo: fillDemoShots
+      showDemo: fillDemoShots,
+      applyPreset: applyXmasPreset,
+      getPresets: function () { return XMAS_PRESETS.map(function (p) { return { id: p.id, label: p.label, theme: p.theme }; }); },
+      getThemes: function () { return THEME_ORDER.slice(); }
     };
   }
 
